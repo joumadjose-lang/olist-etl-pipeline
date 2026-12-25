@@ -87,17 +87,7 @@ Data model in Power BI (one fact table linked to four dimensions):
 - Monthly revenue grew through 2017, from 0.11 M R$ in January to 0.99 M R$ in November (Black Friday, 24 November 2017, was the busiest day with 1,147 orders), then stayed between 0.83 M and 0.98 M R$ a month in 2018.
 - Orders delivered on time averaged 4.29 stars; late orders averaged 2.27 stars.
 
-## 7. Bug found and fixed
-
-The first version of the notebook loaded the staging tables with `if_exists='append'`. Each run added the same rows again, and the fact table ended up holding every order item 9 times (991,773 rows instead of 110,197). The dashboard then showed a revenue of 119 M R$ instead of 13.22 M R$, and an average order value 9 times too high. The order count was still right, because it counts distinct orders. After the fix, the dashboard was rebuilt on the corrected tables.
-
-The fix:
-
-- the notebook now loads staging with `if_exists='replace'`;
-- `sql/build_dwh.sql` drops and rebuilds every `dwh` table, and the fact table has a unique key on (order, item);
-- the notebook ends with checks: the fact table must have as many rows as the cleaned order items, with no duplicates.
-
-## 8. Limits
+## 7. Limits
 
 - Revenue is the sum of item prices; freight is counted separately.
 - Only delivered orders were kept, so cancelled or unfinished orders don't appear.
@@ -105,15 +95,15 @@ The fix:
 - An order counts as late when it was delivered after the date promised to the customer; 8 delivered orders have no delivery date and are left out of the delivery measures.
 - The link between late delivery and low reviews is a correlation; the data alone doesn't prove that the delay caused the low score.
 
-## 9. How to run it
+## 8. How to run it
 
 1. Install PostgreSQL and create a database named `final_project` (user `postgres`, password `postgres`, or change them in the notebook).
 2. Download the Kaggle CSV files into `data/`.
 3. Install the Python packages: `pip install -r requirements.txt`.
-4. Run `notebook.ipynb` from top to bottom. It can be run again at any time without duplicating data, and it ends by writing `data/Olist_DWH.xlsx`.
+4. Run `notebook.ipynb` from top to bottom. It ends by writing `data/Olist_DWH.xlsx`.
 5. Open `powerbi/olist_dashboard.pbix` in Power BI Desktop to explore the dashboard.
 
-## 10. Repository contents
+## 9. Repository contents
 
 | File | Content |
 |---|---|
