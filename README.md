@@ -2,7 +2,7 @@
 
 ## 1. Business problem
 
-Olist is a Brazilian marketplace that connects small sellers to large online stores. Its order data is spread over separate CSV exports (orders, customers, items, products, sellers, payments, reviews), so sales, delivery performance and customer satisfaction cannot be followed in one place. This project builds a pipeline that turns those raw files into a data warehouse and a dashboard that answers three questions: how much is sold (by period, category and region), how well orders are delivered, and how delivery affects customer reviews.
+Olist is a Brazilian marketplace that connects small sellers to large online stores. Its order data is spread over separate CSV exports (orders, customers, items, products, sellers, payments, reviews), so sales, delivery performance and customer satisfaction cannot be followed in one place. This project builds a pipeline that turns those raw files into a data warehouse and a dashboard that answers three questions: how much is sold (by period, category and region), how well orders are delivered, and how delivery affects customer reviews. With one view of the data, the company can decide where to act: which products and regions drive its sales, which late deliveries hurt customer ratings, and when to prepare for sales peaks.
 
 ## 2. Data
 
