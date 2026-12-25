@@ -83,11 +83,24 @@ Data model in Power BI (one fact table linked to four dimensions):
 | Average review score | 4.16 / 5 |
 
 - The top 5 categories by revenue were health & beauty (9.3 %), watches & gifts (8.8 %), bed, bath & table (7.7 %), sports & leisure (7.2 %) and computer accessories (6.7 %).
-- The state of São Paulo placed 42.0 % of the orders, followed by Rio de Janeiro (12.8 %) and Minas Gerais (11.8 %).
-- Monthly revenue grew through 2017, from 0.11 M R$ in January to 0.99 M R$ in November (Black Friday, 24 November 2017, was the busiest day with 1,147 orders), then stayed between 0.83 M and 0.98 M R$ a month in 2018.
-- Orders delivered on time averaged 4.29 stars; late orders averaged 2.27 stars.
 
-## 7. Limits
+### Key insights
+
+- **Delivery and reviews:** late orders scored 2.27 stars on average, against 4.29 for orders on time. Late delivery goes with lower ratings.
+- **Delivery time:** orders arrived in 12.6 days on average, about 11 days before the promised date of 23.7 days. Most customers got their order early.
+- **Revenue trend:** monthly revenue grew about 9 times during 2017 and stayed stable in 2018, between 0.83 M and 0.98 M R$ a month.
+- **Regions:** São Paulo, Rio de Janeiro and Minas Gerais placed two thirds of all orders. Sales are concentrated in these three states.
+- **Freight:** shipping costs were equal to 16.6 % of the item price, about 16.60 R$ for every 100 R$ of products.
+
+## 7. Recommendations
+
+1. **Delivery and reviews:** track on-time delivery as a key figure, because late orders scored 2.27 stars against 4.29 for orders on time.
+2. **Delivery time:** test shorter promised delivery dates, because orders arrived in 12.6 days against 23.7 promised. Test before changing, because a shorter promise could make some orders late.
+3. **Revenue trend:** check what changed between 2017 and 2018 once a full year of 2018 data is available, because revenue grew about 9 times in 2017 and stayed stable in 2018 (the dataset stops in August 2018).
+4. **Regions:** São Paulo, Rio de Janeiro and Minas Gerais place two thirds of all orders. Prioritise the marketing budget and promotions in these three states, where demand is already proven, while keeping campaigns running in every other state.
+5. **Freight:** compare shipping costs across regions and product categories, because on average they equal 16.6 % of the item price.
+
+## 8. Limits
 
 - Revenue is the sum of item prices; freight is counted separately.
 - Only delivered orders were kept, so cancelled or unfinished orders don't appear.
@@ -95,7 +108,7 @@ Data model in Power BI (one fact table linked to four dimensions):
 - An order counts as late when it was delivered after the date promised to the customer; 8 delivered orders have no delivery date and are left out of the delivery measures.
 - The link between late delivery and low reviews is a correlation; the data alone doesn't prove that the delay caused the low score.
 
-## 8. How to run it
+## 9. How to run it
 
 1. Install PostgreSQL and create a database named `final_project` (user `postgres`, password `postgres`, or change them in the notebook).
 2. Download the Kaggle CSV files into `data/`.
@@ -103,7 +116,7 @@ Data model in Power BI (one fact table linked to four dimensions):
 4. Run `notebook.ipynb` from top to bottom. It ends by writing `data/Olist_DWH.xlsx`.
 5. Open `powerbi/olist_dashboard.pbix` in Power BI Desktop to explore the dashboard.
 
-## 9. Repository contents
+## 10. Repository contents
 
 | File | Content |
 |---|---|
